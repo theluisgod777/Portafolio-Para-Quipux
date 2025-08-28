@@ -34,6 +34,17 @@ const Nav = styled.nav`
     border-radius: inherit;
   }
 `
+const NavLogo = styled.img`
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;  
+  object-fit: cover;  
+  margin-right: 10px;
+  border: 2px solid ${({ theme }) => theme.colors.borderDark};
+   margin-left: 15px;
+  margin-right: 10px;
+`
+
 
 const NavBrand = styled.h2`
   font-family: 'Playfair Display', serif;
@@ -125,7 +136,10 @@ const Navbar = () => {
     <Nav>
       <Container>
         <NavContainer>
+           <div style={{ display: "flex", alignItems: "center" }}>
+           <NavLogo src="/Rudo.jpg" alt="Mi Foto" />   {/* 👈 Aquí irá tu foto */}
           <NavBrand>Portfolio  𝄃𝄂𝄂𝄀𝄁𝄃𝄂𝄂𝄃</NavBrand>
+          </div>
           <NavLinks>
             <NavItem>
               <a href="#sobre-mi">Inicio</a>

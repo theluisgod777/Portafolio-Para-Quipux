@@ -3,126 +3,99 @@ import Container from "./Container"
 import Section from "./Section"
 
 const ContactGrid = styled.div`
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+`
+
+const SocialGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 2rem;
-  margin-top: 2rem;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  justify-items: center;
+  align-items: stretch; 
+  display: flex;
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr; /* 
+  }
 `
 
 const ContactCard = styled.div`
-  background: ${(props) => (props.$variant === "dark" ? props.theme.colors.surfaceDark : props.theme.colors.surface)};
-  color: ${(props) => (props.$variant === "dark" ? props.theme.colors.textInverse : props.theme.colors.text)};
-  border: 3px solid ${(props) => (props.$variant === "dark" ? props.theme.colors.borderLight : props.theme.colors.borderDark)};
-  padding: ${({ theme }) => theme.spacing.xl};
+  padding: ${({ theme }) => theme.spacing.lg};
+  border: 2px solid ${({ theme }) => theme.colors.borderDark};
   border-radius: ${({ theme }) => theme.borderRadius.xl};
+  background: ${({ theme }) => theme.colors.surface};
   text-align: center;
-  position: relative;
-  transition: all ${({ theme }) => theme.transitions.normal};
-  overflow: hidden;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 6px;
-    left: 6px;
-    right: 6px;
-    bottom: 6px;
-    border: 1px solid ${(props) => (props.$variant === "dark" ? "rgba(255, 255, 255, 0.3)" : "rgba(0, 0, 0, 0.2)")};
-    border-radius: ${({ theme }) => theme.borderRadius.lg};
-    pointer-events: none;
-  }
-
-  &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: ${(props) =>
-      props.$variant === "dark"
-        ? "linear-gradient(45deg, transparent 49%, rgba(255,255,255,0.05) 50%, transparent 51%)"
-        : "linear-gradient(45deg, transparent 49%, rgba(0,0,0,0.03) 50%, transparent 51%)"};
-    background-size: 30px 30px;
-    opacity: 0;
-    transition: opacity ${({ theme }) => theme.transitions.normal};
-    pointer-events: none;
-  }
+  transition: transform ${({ theme }) => theme.transitions.normal};
+  cursor: pointer;
+  height: 100%; 
 
   &:hover {
-    transform: translateY(-8px) scale(1.03);
-    box-shadow: ${(props) =>
-      props.$variant === "dark"
-        ? props.theme.shadows.lightOnDark + ", " + props.theme.shadows.xl
-        : props.theme.shadows.darkOnLight + ", " + props.theme.shadows.xl};
-    border-width: 4px;
-
-    &::after {
-      opacity: 1;
-    }
+    transform: translateY(-5px);
   }
 `
 
 const ContactIcon = styled.div`
-  font-size: 3rem;
-  margin-bottom: ${({ theme }) => theme.spacing.lg};
-  width: 80px;
-  height: 80px;
-  margin: 0 auto ${({ theme }) => theme.spacing.lg};
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 2px solid ${(props) => (props.$variant === "dark" ? props.theme.colors.borderLight : props.theme.colors.borderDark)};
-  border-radius: 50%;
-  background: ${(props) => (props.$variant === "dark" ? "rgba(255, 255, 255, 0.1)" : "rgba(0, 0, 0, 0.05)")};
-  transition: all ${({ theme }) => theme.transitions.normal};
-
-  &:hover {
-    transform: rotate(10deg) scale(1.1);
-    box-shadow: ${(props) =>
-      props.$variant === "dark" ? props.theme.shadows.lightOnDark : props.theme.shadows.darkOnLight};
-  }
+  background: ${({ theme }) => theme.colors.surfaceDark};
+  color: ${({ theme }) => theme.colors.textInverse};
+  margin: 0 auto 1rem auto;
 `
 
 const ContactInfo = () => {
   return (
-    <Section id="contacto" $border={true}>   {/* 👈 Aquí agregamos el id */}
+    <Section id="contacto">
       <Container>
-        <h2 style={{ textAlign: "center" }}>INFORMACIÓN DE CONTACTO</h2>
+        <h2 style={{ textAlign: "center" }}>CONTACTO</h2>
 
         <ContactGrid>
-          <ContactCard $variant="light">
-            <ContactIcon $variant="light">✉</ContactIcon>
+          <ContactCard>
+            <ContactIcon>✉</ContactIcon>
             <h3>Email</h3>
-            <p>luis@ejemplo.com</p>
+            <p>tucorreo@gmail.com</p>
           </ContactCard>
 
-          <ContactCard $variant="light">
-            <ContactIcon $variant="light">☏</ContactIcon>
+          <ContactCard>
+            <ContactIcon>✆</ContactIcon>
             <h3>Teléfono</h3>
-            <p>+57 123456789</p>
-          </ContactCard>
-
-          <ContactCard 
-            $variant="light" 
-            onClick={() => window.location.href = "https://www.youtube.com/watch?v=vfkn9FvjH90&list=RDvfkn9FvjH90&start_radio=1&rv=WP9zpg0-9hM"}
-            style={{ cursor: "pointer" }}
-          >
-            <ContactIcon $variant="light">▶</ContactIcon>
-            <h3>Youtube</h3>
-            <p>www.youtube.com</p>
-          </ContactCard>
-
-          <ContactCard 
-            $variant="light" 
-            onClick={() => window.open("https://github.com/theluisgod777", "_blank")}
-            style={{ cursor: "pointer" }}
-          >
-            <ContactIcon $variant="light">🔗</ContactIcon>
-            <h3>GitHub</h3>
-            <p>github.com</p>
+            <p>+57 3001234567</p>
           </ContactCard>
         </ContactGrid>
+
+        <h2 style={{ textAlign: "center", marginTop: "3rem" }}>REDES SOCIALES</h2>
+
+        <SocialGrid>
+          <ContactCard onClick={() => window.open("https://x.com/Luiszan984", "_blank")}>
+            <ContactIcon>𝕏</ContactIcon>
+            <h3>X</h3>
+            <p>ッ♫⋆｡♪ ₊˚♬ﾟ.ッ</p>
+          </ContactCard>
+
+          <ContactCard onClick={() => window.open("https://github.com/theluisgod777/Portafolio-Para-Quipux", "_blank")}>
+            <ContactIcon>🔗</ContactIcon>
+            <h3>GitHub</h3>
+            <p>Mi portafolio web</p>
+          </ContactCard>
+
+          <ContactCard onClick={() => window.open("https://www.facebook.com/hea.nemuresu", "_blank")}>
+            <ContactIcon>ⓕ</ContactIcon>
+            <h3>Fasebook</h3>
+            <p>hea.nemuresu</p>
+          </ContactCard>
+
+          <ContactCard onClick={() => window.open("https://www.instagram.com/luis_causil_19/", "_blank")}>
+            <ContactIcon>🅾</ContactIcon>
+            <h3>Instagram</h3>
+            <p>ルイス・カウシル</p>
+          </ContactCard>
+        </SocialGrid>
       </Container>
     </Section>
   )
